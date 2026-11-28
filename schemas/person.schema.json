@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-weave-sales-copilot.local/schemas/person.schema.json",
+  "title": "Canonical Person Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "person_id", "display_name", "external_refs", "contact_points", "affiliations", "created_at", "updated_at"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "ontology_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "bundle_digest", "class"],
+      "properties": {
+        "id": { "const": "https://zenith-research.ca/ontology" },
+        "version": { "const": "0.2.0" },
+        "bundle_digest": {
+          "const": "9c9647e9e62f2d6de15fae983b581fee492f3fed49cd129196a71364522e8d5d"
+        },
+        "class": { "const": "Person" }
+      }
+    },
+    "person_id": { "type": "string", "minLength": 1 },
+    "organization_id": { "type": ["string", "null"], "minLength": 1 },
+    "display_name": { "type": "string", "minLength": 1 },
+    "given_name": { "type": ["string", "null"] },
+    "family_name": { "type": ["string", "null"] },
+    "external_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["system", "id"],
+        "properties": {
+          "system": { "type": "string", "minLength": 1 },
+          "id": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "contact_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "value", "source", "consent_classification"],
+        "properties": {
+          "type": { "enum": ["email", "phone", "linkedin_url", "other"] },
+          "value": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "consent_classification": { "enum": ["unknown", "business_contact", "contractual", "consented", "restricted", "prohibited"] }
+        }
+      }
+    },
+    "affiliations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["organization_name", "source"],
+        "properties": {
+          "organization_id": { "type": ["string", "null"] },
+          "organization_name": { "type": "string", "minLength": 1 },
+          "role_title": { "type": ["string", "null"] },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

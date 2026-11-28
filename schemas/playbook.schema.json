@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-weave-sales-copilot.local/schemas/playbook.schema.json",
+  "title": "Portable Playbook Version",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "playbook_id", "version", "status", "identity", "roots", "nodes", "edges"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "playbook_id": { "$ref": "#/$defs/id" },
+    "version": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["draft", "published", "archived"] },
+    "published_at": { "type": ["string", "null"], "format": "date-time" },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "motion", "offer"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "market": { "type": ["string", "null"] },
+        "motion": { "type": "string", "minLength": 1 },
+        "offer": { "type": "string", "minLength": 1 },
+        "description": { "type": ["string", "null"] }
+      }
+    },
+    "roots": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/id" }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    },
+    "approved_sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/approved_source" },
+      "default": []
+    },
+    "metadata": { "type": "object", "additionalProperties": true }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "label", "guidance"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["opening", "discovery", "qualification", "pitch", "objection", "proof", "disclosure", "close", "follow_up", "voicemail", "custom"] },
+        "label": { "type": "string", "minLength": 1 },
+        "guidance": { "type": "string", "minLength": 1 },
+        "language_variants": { "type": "array", "items": { "type": "string", "minLength": 1 }, "default": [] },
+        "detection_cues": { "$ref": "#/$defs/detection_cues" },
+        "detection_rule": { "$ref": "#/$defs/nullable_rule" },
+        "eligibility_rule": { "$ref": "#/$defs/nullable_rule" },
+        "mandatory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required"],
+          "properties": {
+            "required": { "type": "boolean" },
+            "before_node_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "default": [] }
+          },
+          "default": { "required": false }
+        },
+        "outcome_tags": { "type": "array", "uniqueItems": true, "items": { "type": "string" }, "default": [] },
+        "experiment_key": { "type": ["string", "null"] },
+        "approved_source_ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" }, "default": [] },
+        "archived": { "type": "boolean", "default": false }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "target", "priority"],
+      "properties": {
+        "source": { "$ref": "#/$defs/id" },
+        "target": { "$ref": "#/$defs/id" },
+        "priority": { "type": "integer", "minimum": 0 },
+        "label": { "type": ["string", "null"] },
+        "eligibility_rule": { "$ref": "#/$defs/nullable_rule" }
+      }
+    },
+    "detection_cues": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "speaker": { "enum": ["any", "agent", "prospect", "other", "unknown"], "default": "any" },
+        "any_phrases": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "default": [] },
+        "all_phrases": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "default": [] },
+        "none_phrases": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "default": [] },
+        "minimum_matches": { "type": "integer", "minimum": 1, "default": 1 }
+      }
+    },
+    "nullable_rule": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/rule" }
+      ]
+    },
+    "rule": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["all"],
+          "properties": { "all": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rule" } } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["any"],
+          "properties": { "any": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rule" } } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["not"],
+          "properties": { "not": { "$ref": "#/$defs/rule" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "operator"],
+          "properties": {
+            "field": { "type": "string", "minLength": 1 },
+            "operator": { "enum": ["exists", "eq", "neq", "in", "gt", "gte", "lt", "lte"] },
+            "value": { "$ref": "#/$defs/value" }
+          }
+        }
+      ]
+    },
+    "value": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "null" },
+        { "type": "array", "items": { "type": ["string", "number", "boolean", "null"] } }
+      ]
+    },
+    "approved_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "content_hash"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string", "minLength": 1 },
+        "uri": { "type": ["string", "null"], "format": "uri" },
+        "content_hash": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

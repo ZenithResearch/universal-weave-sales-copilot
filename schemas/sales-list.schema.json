@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-weave-sales-copilot.local/schemas/sales-list.schema.json",
+  "title": "Sales List Document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "sales_list_id", "organization_id", "name", "motion", "offer", "source_system", "imported_at", "people", "leads"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "sales_list_id": { "type": "string", "minLength": 1 },
+    "organization_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "motion": { "type": "string", "minLength": 1 },
+    "offer": { "type": "string", "minLength": 1 },
+    "source_system": { "type": "string", "minLength": 1 },
+    "imported_at": { "type": "string", "format": "date-time" },
+    "people": {
+      "type": "array",
+      "items": { "$ref": "person.schema.json" }
+    },
+    "leads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["membership_id", "person_id", "lead_id", "status", "source", "contact_policy"],
+        "properties": {
+          "membership_id": { "type": "string", "minLength": 1 },
+          "person_id": { "type": "string", "minLength": 1 },
+          "lead_id": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["new", "working", "qualified", "disqualified", "converted", "archived"] },
+          "source": { "type": "string", "minLength": 1 },
+          "account_id": { "type": ["string", "null"] },
+          "account_name": { "type": ["string", "null"] },
+          "segment": { "type": ["string", "null"] },
+          "assigned_rep_person_id": { "type": ["string", "null"] },
+          "priority": { "enum": ["normal", "high"] },
+          "last_contacted_at": { "type": ["string", "null"], "format": "date-time" },
+          "contact_policy": { "enum": ["unknown", "allowed", "restricted", "prohibited"] },
+          "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+        }
+      }
+    }
+  }
+}

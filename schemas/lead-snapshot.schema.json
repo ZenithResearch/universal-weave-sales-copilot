@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-weave-sales-copilot.local/schemas/lead-snapshot.schema.json",
+  "title": "Per-call Lead Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "snapshot_id", "organization_id", "lead_id", "captured_at", "fields"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "snapshot_id": { "type": "string", "minLength": 1 },
+    "organization_id": { "type": "string", "minLength": 1 },
+    "person_id": { "type": "string", "minLength": 1 },
+    "lead_id": { "type": "string", "minLength": 1 },
+    "external_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["system", "id"],
+        "properties": { "system": { "type": "string" }, "id": { "type": "string" } }
+      },
+      "default": []
+    },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "fields": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/field_value" }
+    }
+  },
+  "$defs": {
+    "primitive": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "null" },
+        { "type": "array", "items": { "type": ["string", "number", "boolean", "null"] } }
+      ]
+    },
+    "field_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "value_type", "source", "retrieved_at", "status", "consent_classification"],
+      "properties": {
+        "value": { "$ref": "#/$defs/primitive" },
+        "value_type": { "enum": ["string", "number", "boolean", "date", "enum", "string_list"] },
+        "source": { "type": "string", "minLength": 1 },
+        "source_field": { "type": ["string", "null"] },
+        "retrieved_at": { "type": "string", "format": "date-time" },
+        "fresh_until": { "type": ["string", "null"], "format": "date-time" },
+        "status": { "enum": ["current", "stale", "conflicting", "missing"] },
+        "consent_classification": { "enum": ["business_contact", "contractual", "consented", "restricted", "prohibited"] },
+        "untrusted_text": { "type": "boolean", "default": false }
+      }
+    }
+  }
+}

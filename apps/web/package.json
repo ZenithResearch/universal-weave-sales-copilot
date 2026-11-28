@@ -1,0 +1,27 @@
+{
+  "name": "@sales-copilot/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node node_modules/vite/bin/vite.js",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "test:research": "node --test server/research-store.test.ts",
+    "test": "node --test server/research-store.test.ts server/sales-store.test.ts server/sales-ontology.test.ts server/email-drafts.test.ts server/prospect-lists.test.ts server/consulting-fit.test.ts",
+    "test:sales": "node --test server/sales-store.test.ts server/sales-ontology.test.ts server/email-drafts.test.ts server/prospect-lists.test.ts server/consulting-fit.test.ts",
+    "build": "node node_modules/typescript/bin/tsc --noEmit && node node_modules/vite/bin/vite.js build"
+  },
+  "dependencies": {
+    "@sales-copilot/contracts": "workspace:*",
+    "@sales-copilot/inference-worker": "workspace:*",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "@vitejs/plugin-react": "6.1.1",
+    "typescript": "6.0.3",
+    "vite": "8.2.2"
+  }
+}

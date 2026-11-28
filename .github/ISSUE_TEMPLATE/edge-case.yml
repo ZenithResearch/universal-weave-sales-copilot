@@ -1,0 +1,43 @@
+name: Edge case / failure
+description: Specify an atypical path or observed failure with deterministic behavior.
+title: "[Edge case] "
+labels: ["edge-case"]
+body:
+  - type: input
+    id: edge_id
+    attributes:
+      label: Edge-case ID
+      placeholder: EC-001
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Given / When / Then
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Highest impact
+      options: ["Call safety", "Privacy/security", "Claim/compliance safety", "Data loss", "Incorrect guidance", "Usability", "Analytics"]
+    validations:
+      required: true
+  - type: textarea
+    id: detection
+    attributes:
+      label: Detection and telemetry
+    validations:
+      required: true
+  - type: textarea
+    id: degraded
+    attributes:
+      label: Required degraded behavior
+    validations:
+      required: true
+  - type: input
+    id: links
+    attributes:
+      label: Linked US / FR / NFR IDs
+    validations:
+      required: true

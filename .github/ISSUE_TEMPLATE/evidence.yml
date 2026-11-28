@@ -1,0 +1,50 @@
+name: Evidence / research
+description: Capture a field observation or a bounded evidence-gathering task.
+title: "[Evidence] "
+labels: ["research", "evidence"]
+body:
+  - type: input
+    id: evidence_id
+    attributes:
+      label: Evidence ID
+      placeholder: EVD-001 or TBD until ledger assignment
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Observation or research question
+      description: Describe behavior without proposing a feature.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source, actor, and context
+      description: Use a secure source reference, not private content.
+    validations:
+      required: true
+  - type: input
+    id: count
+    attributes:
+      label: Observed count and confidence
+      placeholder: 2 direct observations; corroborated
+    validations:
+      required: true
+  - type: textarea
+    id: consequence
+    attributes:
+      label: Consequence, contradiction, and open questions
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision this can inform
+      placeholder: Build, test, defer, reject, or unresolved
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Consent, privacy, and data handling
+    validations:
+      required: true

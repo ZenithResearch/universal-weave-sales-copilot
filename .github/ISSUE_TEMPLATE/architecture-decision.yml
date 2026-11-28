@@ -1,0 +1,42 @@
+name: Architecture decision
+description: Propose and record a consequential technical or product decision.
+title: "[ADR] "
+labels: ["decision", "architecture"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and forces
+      description: Include evidence/assumption and relevant requirements.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Proposed decision
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: true
+  - type: textarea
+    id: consequences
+    attributes:
+      label: Positive and negative consequences
+    validations:
+      required: true
+  - type: textarea
+    id: migration
+    attributes:
+      label: Compatibility, migration, and rollback
+    validations:
+      required: true
+  - type: textarea
+    id: revisit
+    attributes:
+      label: Revisit trigger
+    validations:
+      required: true

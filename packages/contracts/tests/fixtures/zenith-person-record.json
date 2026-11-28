@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "ontology_ref": {
+    "id": "https://zenith-research.ca/ontology",
+    "version": "0.2.0",
+    "bundle_digest": "9c9647e9e62f2d6de15fae983b581fee492f3fed49cd129196a71364522e8d5d",
+    "class": "Person"
+  },
+  "person_id": "urn:zenith:person:rolodex:user-fixture-001",
+  "display_name": "Avery Chen",
+  "given_name": "Avery",
+  "family_name": "Chen",
+  "external_refs": [
+    {
+      "system": "rolodex",
+      "id": "user-fixture-001"
+    }
+  ],
+  "contact_points": [
+    {
+      "type": "email",
+      "value": "avery.sales@example.invalid",
+      "source": "rolodex",
+      "consent_classification": "unknown"
+    },
+    {
+      "type": "phone",
+      "value": "+15550101999",
+      "source": "rolodex",
+      "consent_classification": "unknown"
+    },
+    {
+      "type": "linkedin_url",
+      "value": "https://www.linkedin.com/in/avery-chen-fixture",
+      "source": "rolodex",
+      "consent_classification": "unknown"
+    }
+  ],
+  "affiliations": [
+    {
+      "organization_id": null,
+      "organization_name": "Fictional Signal Works",
+      "role_title": "Revenue Systems Lead",
+      "source": "rolodex"
+    }
+  ],
+  "created_at": "2026-08-31T17:30:00.000Z",
+  "updated_at": "2026-08-31T17:45:00.000Z"
+}

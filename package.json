@@ -1,0 +1,19 @@
+{
+  "name": "universal-weave-sales-copilot",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @sales-copilot/web dev",
+    "demo:audio": "bash scripts/generate-demo-call.sh",
+    "contracts:generate": "pnpm --filter @sales-copilot/contracts generate",
+    "contracts:check": "pnpm contracts:generate && git diff --exit-code -- packages/contracts/src/generated",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test && cargo test --workspace",
+    "build": "pnpm -r build && cargo build --workspace",
+    "check": "pnpm contracts:check && pnpm typecheck && pnpm test && pnpm build"
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zenith.local/schemas/research-workspace/0.1.0",
+  "title": "Local sales research workspace",
+  "description": "Additive research contract. Companies are accounts, not Person identities. Source values and formulas are immutable. Null financial values mean unknown. Export includes current projection, original records, and append-only history.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "campaign_id",
+    "name",
+    "as_of",
+    "companies",
+    "controls",
+    "scenarios",
+    "costs",
+    "source_workbooks",
+    "plan",
+    "outreach",
+    "corrections"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "campaign_id": { "const": "victoria-bc" },
+    "name": { "type": "string" },
+    "as_of": { "type": "string" },
+    "companies": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/company" }
+    },
+    "original_companies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/company" }
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 19,
+      "maxItems": 19,
+      "items": {
+        "type": "object",
+        "required": ["label", "value", "meaning"],
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "number", "minimum": 0 },
+          "meaning": { "type": "string" }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 22,
+      "maxItems": 22,
+      "items": {
+        "type": "object",
+        "required": ["label", "values"],
+        "properties": {
+          "label": { "type": "string" },
+          "values": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "costs": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["label", "quantity", "rate", "unit"],
+        "properties": {
+          "label": { "type": "string" },
+          "quantity": { "$ref": "#/$defs/unknownNumber" },
+          "rate": { "$ref": "#/$defs/unknownNumber" },
+          "unit": { "type": "string" }
+        }
+      }
+    },
+    "source_workbooks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "sha256", "sheets"],
+        "properties": {
+          "name": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "sheets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "cells"],
+              "properties": {
+                "name": { "type": "string" },
+                "cells": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["address", "value", "formula"],
+                    "properties": {
+                      "address": {
+                        "type": "string",
+                        "pattern": "^[A-Z]+[1-9][0-9]*$"
+                      },
+                      "value": {
+                        "type": ["string", "number", "boolean", "null"]
+                      },
+                      "formula": { "type": ["string", "null"] }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "plan": { "type": "string" },
+    "outreach": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "content"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "content": { "type": "string" }
+        }
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["company_id", "changes", "reason"],
+        "properties": {
+          "company_id": { "type": "string" },
+          "changes": { "type": "object" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "company_id", "kind", "occurred_at", "payload"],
+        "properties": {
+          "id": { "type": "integer" },
+          "company_id": { "type": "string" },
+          "kind": {
+            "enum": [
+              "account.updated",
+              "research.corrected",
+              "planning.updated"
+            ]
+          },
+          "occurred_at": { "type": "string" },
+          "payload": { "type": "object" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "unknownNumber": { "type": ["number", "null"], "minimum": 0 },
+    "score": { "type": "number", "minimum": 0, "maximum": 5 },
+    "company": {
+      "type": "object",
+      "required": [
+        "id",
+        "company",
+        "area",
+        "segment",
+        "type",
+        "chamber",
+        "person",
+        "personStatus",
+        "contact",
+        "contactSource",
+        "evidence",
+        "source",
+        "refreshed",
+        "evidenceStatus",
+        "platform",
+        "platformStatus",
+        "platformEvidence",
+        "platformSource",
+        "api",
+        "primary",
+        "secondary",
+        "geography",
+        "trigger",
+        "action",
+        "xStatus",
+        "xSource",
+        "revenue",
+        "urgency",
+        "tech",
+        "reach",
+        "evidenceScore",
+        "fit",
+        "active",
+        "relationship",
+        "value",
+        "valueMeaning",
+        "annualRevenue",
+        "buyerUrgency",
+        "currency",
+        "stage",
+        "owner",
+        "nextDate",
+        "permission",
+        "expectedCustomerValue",
+        "estimatedHours"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "company": { "type": "string", "minLength": 1 },
+        "area": { "type": "string" },
+        "segment": { "type": "string" },
+        "type": { "type": "string" },
+        "chamber": { "type": "string" },
+        "person": { "type": "string" },
+        "personStatus": { "type": "string" },
+        "contact": { "type": "string" },
+        "contactSource": { "type": "string" },
+        "evidence": { "type": "string" },
+        "source": { "type": "string" },
+        "refreshed": { "type": "string" },
+        "evidenceStatus": { "type": "string" },
+        "platform": { "type": "string" },
+        "platformStatus": { "type": "string" },
+        "platformEvidence": { "type": "string" },
+        "platformSource": { "type": "string" },
+        "api": { "type": "string" },
+        "primary": { "type": "string" },
+        "secondary": { "type": "string" },
+        "geography": { "type": "string" },
+        "trigger": { "type": "string" },
+        "action": { "type": "string" },
+        "xStatus": { "type": "string" },
+        "xSource": { "type": "string" },
+        "revenue": { "$ref": "#/$defs/score" },
+        "urgency": { "$ref": "#/$defs/score" },
+        "tech": { "$ref": "#/$defs/score" },
+        "reach": { "$ref": "#/$defs/score" },
+        "evidenceScore": { "$ref": "#/$defs/score" },
+        "fit": { "$ref": "#/$defs/score" },
+        "active": { "type": "boolean" },
+        "relationship": { "type": "string" },
+        "value": { "type": "number", "minimum": 0 },
+        "valueMeaning": { "type": "string" },
+        "annualRevenue": { "$ref": "#/$defs/unknownNumber" },
+        "buyerUrgency": { "type": "string" },
+        "currency": { "type": "string" },
+        "stage": {
+          "enum": [
+            "Researched",
+            "Contact ready",
+            "Contacted",
+            "Interested",
+            "Discovery booked",
+            "Qualified",
+            "Proposal sent",
+            "Contract signed",
+            "Onboarding",
+            "Live",
+            "Outcome reviewed",
+            "Nurture",
+            "Lost",
+            "Excluded"
+          ]
+        },
+        "owner": { "type": "string" },
+        "nextDate": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "permission": { "type": "string" },
+        "expectedCustomerValue": { "$ref": "#/$defs/unknownNumber" },
+        "estimatedHours": { "$ref": "#/$defs/unknownNumber" }
+      }
+    }
+  }
+}

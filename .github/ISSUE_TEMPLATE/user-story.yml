@@ -1,0 +1,59 @@
+name: User story / implementation slice
+description: Create a traceable, testable product or implementation story.
+title: "[Story] "
+labels: ["story"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story and outcome
+      description: Name the actor, desired outcome, and why it matters.
+      placeholder: As a ..., I want ..., so that ...
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Evidence or assumption IDs
+      placeholder: EVD-001, ASM-002
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Observable Given/When/Then or equally testable criteria.
+    validations:
+      required: true
+  - type: input
+    id: requirements
+    attributes:
+      label: Requirement IDs
+      placeholder: US-006, FR-014, NFR-002, EC-009
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Data, contracts, and external dependencies
+    validations:
+      required: true
+  - type: textarea
+    id: telemetry
+    attributes:
+      label: Telemetry and validation
+      description: Events/metrics proving success and detecting silent failure.
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: Edge cases and degraded behavior
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy, security, and retention impact
+    validations:
+      required: true
