@@ -8,6 +8,8 @@ import {
 import { Icon } from "./Icon";
 import { LeadOntologyGraph, type LeadGraphRow } from "./LeadOntologyGraph";
 
+import { phoneNumber, type VoiceLead } from "../sales/voice";
+
 function titleCase(value: string | null | undefined): string {
   return value
     ? value
@@ -57,9 +59,15 @@ const emptySalesList: SalesListDocument = {
 };
 
 export function LeadListView({
+  hidden,
+  voiceBusy,
+  onOpenVoice,
   onOpenLiveCall,
   onOpenProspectLists,
 }: {
+  hidden: boolean;
+  voiceBusy: boolean;
+  onOpenVoice: (lead: VoiceLead) => void;
   onOpenLiveCall: () => void;
   onOpenProspectLists?: () => void;
 }) {
@@ -90,6 +98,12 @@ export function LeadListView({
   }) as LeadGraphRow[];
   const selected =
     rows.find(({ lead }) => lead.lead_id === selectedLeadId) ?? rows[0];
+  const selectedPhone = selected?.person?.contact_points.find((point) =>
+    point.type === "phone" && point.consent_classification !== "restricted" &&
+    point.consent_classification !== "prohibited" && phoneNumber(point.value),
+  );
+  const selectedNumber = selectedPhone ? phoneNumber(selectedPhone.value) : null;
+  const contactBlocked = selected?.lead.contact_policy === "restricted" || selected?.lead.contact_policy === "prohibited";
   const selectedEvidence = selected?.person?.external_refs.find((reference) =>
     reference.system.endsWith(":decisionmaker_evidence"),
   );
@@ -125,7 +139,7 @@ export function LeadListView({
   }
 
   return (
-    <main className="workspace lead-workspace">
+    <main className="workspace lead-workspace" hidden={hidden}>
       <header className="topbar lead-topbar">
         <div>
           <div className="breadcrumb">
@@ -515,6 +529,31 @@ export function LeadListView({
                 </ul>
               </section>
 
+              <section className="start-call-card" aria-label="Lead calling">
+                <div>
+                  <span className="spark-icon"><Icon name="calls" /></span>
+                  <div>
+                    <strong>Phone call</strong>
+                    <p>{contactBlocked ? "This lead’s contact policy blocks calling." : selectedNumber ?? "No callable phone number."}</p>
+                  </div>
+                </div>
+                <button className="button button--primary"
+                  disabled={!voiceBusy && (!selectedNumber || contactBlocked)}
+                  onClick={() => {
+                    if (voiceBusy) {
+                      onOpenLiveCall();
+                    } else if (selectedNumber && selected.person) {
+                      onOpenVoice({
+                        listId: salesList.sales_list_id, leadId: selected.lead.lead_id,
+                        personId: selected.person.person_id, name: selected.person.display_name,
+                        number: selectedNumber, policy: selected.lead.contact_policy,
+                      });
+                    }
+                  }}>
+                  {voiceBusy ? "Return to call" : "Call lead"} <Icon name="arrow" />
+                </button>
+              </section>
+
               <section className="start-call-card">
                 <div>
                   <span className="spark-icon">
@@ -532,7 +571,7 @@ export function LeadListView({
                   className="button button--primary"
                   onClick={onOpenLiveCall}
                 >
-                  Open live call <Icon name="arrow" />
+                  {voiceBusy ? "Return to call" : "Open demo call"} <Icon name="arrow" />
                 </button>
               </section>
             </>

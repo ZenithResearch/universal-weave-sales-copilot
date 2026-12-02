@@ -32,5 +32,7 @@ These documents form one traceable product contract.
 | [24-research-workspace.md](24-research-workspace.md) | Local account research, pipeline, evidence, forecasts, and JSON API |
 | [25-general-business-workspaces.md](25-general-business-workspaces.md) | Business-neutral onboarding, existing Zenith identities, configurable models, 0.3 API, and compatibility |
 | [26-email-drafts.md](26-email-drafts.md) | Local email composition, account/contact links, review, reference reuse and no-send boundary |
+| [28-twilio-voice-pilot.md](28-twilio-voice-pilot.md) | Local browser dialer, consenting test calls, and manual tracking |
+| [29-bc-cold-calling-review.md](29-bc-cold-calling-review.md) | Provider options and open checks for BC business calling |
 
 `schemas/` is authoritative for interoperable data shapes. Markdown explains intent and invariants; if prose and a schema disagree, stop and resolve the mismatch with an ADR before implementation.

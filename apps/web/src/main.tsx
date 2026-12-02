@@ -4,6 +4,7 @@ import { App } from "./App";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import "./styles/leads.css";
+import "./styles/voice.css";
 import "./styles/editorial.css";
 import "./styles/zenith-tokens.css";
 import "./styles/zenith.css";

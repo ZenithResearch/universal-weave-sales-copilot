@@ -17,6 +17,7 @@ export type IconName =
   | "play"
   | "reset"
   | "search"
+  | "settings"
   | "spark"
   | "user"
   | "upload"
@@ -39,6 +40,7 @@ const paths: Record<IconName, React.ReactNode> = {
   play: <path d="m9 6 9 6-9 6z" />,
   reset: <><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6" /><path d="M4 4v4.6h4.6" /></>,
   search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
+  settings: <><path d="M4 7h16M4 12h16M4 17h16" /><circle cx="9" cy="7" r="1.75" fill="currentColor" /><circle cx="15" cy="12" r="1.75" fill="currentColor" /><circle cx="9" cy="17" r="1.75" fill="currentColor" /></>,
   spark: <><path d="m12 3 1.2 4.1L17 9l-3.8 1.9L12 15l-1.2-4.1L7 9l3.8-1.9z" /><path d="m19 15 .6 2.1 1.9.9-1.9.9L19 21l-.6-2.1-1.9-.9 1.9-.9z" /></>,
   user: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
   upload: <><path d="M12 16V4" /><path d="m7 9 5-5 5 5" /><path d="M5 20h14" /></>,

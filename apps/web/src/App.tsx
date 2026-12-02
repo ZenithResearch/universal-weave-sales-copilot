@@ -3,11 +3,14 @@ import type { NormalizedCallEvent } from "@sales-copilot/contracts";
 import { replayCall } from "@sales-copilot/inference-worker";
 import { Icon, type IconName } from "./components/Icon";
 import { LeadListView } from "./components/LeadListView";
+import { VoiceDialer } from "./components/VoiceDialer";
+import { TwilioSettings } from "./components/TwilioSettings";
+import type { VoiceLead } from "./sales/voice";
 import { BusinessWorkspace } from "./components/BusinessWorkspace";
 import { EditorialLoom } from "./components/EditorialLoom";
 import { demoEvents, demoLead, demoPlaybook } from "./fixtures/demo-call";
 
-type WorkspaceView = "leads" | "live" | "research";
+type WorkspaceView = "leads" | "live" | "research" | "twilio";
 type MockCallState = "ready" | "live" | "paused" | "complete";
 
 const MOCK_CALL_TIMELINE_MS = 61_000;
@@ -18,11 +21,8 @@ const mockCallStartedAt = Date.parse(
 
 function initialWorkspaceView(): WorkspaceView {
   const view = new URLSearchParams(window.location.search).get("view");
-  return view === "research"
-    ? "research"
-    : view === "live" || view === "replay"
-      ? "live"
-      : "leads";
+  if (view === "research" || view === "twilio") return view;
+  return view === "live" || view === "replay" ? "live" : "leads";
 }
 
 const navigation: Array<{
@@ -36,6 +36,7 @@ const navigation: Array<{
   { label: "Playbooks", icon: "book" },
   { label: "Calls", icon: "activity" },
   { label: "Insights", icon: "insights" },
+  { label: "Twilio settings", icon: "settings", view: "twilio" },
 ];
 
 function formatTime(milliseconds: number): string {
@@ -57,6 +58,8 @@ function eventOffsetMilliseconds(event: NormalizedCallEvent): number {
 export function App() {
   const [workspaceView, setWorkspaceView] =
     useState<WorkspaceView>(initialWorkspaceView);
+  const [voiceLead, setVoiceLead] = useState<VoiceLead | null>(null);
+  const [voiceBusy, setVoiceBusy] = useState(false);
   const [audioTime, setAudioTime] = useState(0);
   const [audioDuration, setAudioDuration] = useState(
     MOCK_AUDIO_FALLBACK_SECONDS,
@@ -146,10 +149,8 @@ export function App() {
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    if (workspaceView === "live") url.searchParams.set("view", "live");
-    else if (workspaceView === "research")
-      url.searchParams.set("view", "research");
-    else url.searchParams.delete("view");
+    if (workspaceView === "leads") url.searchParams.delete("view");
+    else url.searchParams.set("view", workspaceView);
     window.history.replaceState({}, "", url);
   }, [workspaceView]);
 
@@ -207,6 +208,14 @@ export function App() {
           ? "Paused"
           : "Ready";
 
+  function openVoiceDialer(lead: VoiceLead) {
+    if (!voiceBusy) {
+      resetCall();
+      setVoiceLead(lead);
+    }
+    setWorkspaceView("live");
+  }
+
   return (
     <div
       className={`app-shell ${workspaceView === "live" ? "app-shell--live" : ""}`}
@@ -244,7 +253,7 @@ export function App() {
         </nav>
         <div className="sidebar-foot">
           <div className="system-state">
-            <span className="pulse-dot" /> Mock dialler connected
+            <span className="pulse-dot" /> {voiceLead ? "Voice pilot" : "Mock dialler connected"}
           </div>
           <div className="profile-chip">
             <span>AR</span>
@@ -256,20 +265,33 @@ export function App() {
         </div>
       </aside>
 
-      {workspaceView === "research" ? (
-        <BusinessWorkspace />
-      ) : workspaceView === "leads" ? (
-        <LeadListView
-          onOpenLiveCall={() => setWorkspaceView("live")}
-          onOpenProspectLists={() => {
-            const url = new URL(location.href);
-            url.searchParams.set("view", "research");
-            url.searchParams.set("section", "lists");
-            history.replaceState({}, "", url);
-            setWorkspaceView("research");
-          }}
-        />
-      ) : (
+      <LeadListView
+        hidden={workspaceView !== "leads"}
+        voiceBusy={voiceBusy}
+        onOpenVoice={openVoiceDialer}
+        onOpenLiveCall={() => {
+          if (!voiceBusy) setVoiceLead(null);
+          setWorkspaceView("live");
+        }}
+        onOpenProspectLists={() => {
+          const url = new URL(location.href);
+          url.searchParams.set("view", "research");
+          url.searchParams.set("section", "lists");
+          history.replaceState({}, "", url);
+          setWorkspaceView("research");
+        }}
+      />
+      {voiceLead && <VoiceDialer
+        key={JSON.stringify(voiceLead)}
+        lead={voiceLead}
+        hidden={workspaceView !== "live"}
+        onBusy={setVoiceBusy}
+        onBack={() => setWorkspaceView("leads")}
+        onConfigure={() => setWorkspaceView("twilio")}
+      />}
+      {workspaceView === "research" && <BusinessWorkspace />}
+      {workspaceView === "twilio" && <TwilioSettings callActive={voiceBusy} onOpenVoice={openVoiceDialer} />}
+      {workspaceView === "live" && !voiceLead && (
         <main className="workspace live-call-workspace">
           <header className="live-command-bar">
             <div className="live-call-identity">

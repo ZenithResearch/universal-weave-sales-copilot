@@ -78,11 +78,12 @@ No general CRM, multi-dialler marketplace, autonomous voice agent, auto-publishe
 - Replay inference, lead-aware detection, human accept/correct, grounded reasoning: implemented
 - Audio-synchronized mock live-call page with a live transcript and non-interactive loom: implemented
 - Local workbook-to-Person/Lead decisionmaker import with research metadata and no inferred contact permission: implemented
-- Live dialler, STT, governed call persistence, identity, authoring, and production model provider: not started
+- Local Twilio outbound calling, manual playbook tracking, and call outcomes for consenting testers. See the [pilot setup](docs/28-twilio-voice-pilot.md) and the [BC cold-calling review](docs/29-bc-cold-calling-review.md).
+- STT, governed call persistence, identity, authoring, and production model provider: not started
 - Design partner: required
 - Local research, source archive, account pipeline, and native scenario planning: implemented; see [operating notes](docs/24-research-workspace.md)
 - Business-neutral local workspaces, independent sales entities, configurable scoring/forecasts, and lossless 0.1 migration: implemented; see [0.2 operating notes](docs/25-general-business-workspaces.md)
-- Dialler/CRM provider: deliberately unresolved until access spike
+- Twilio selected for the outbound pilot. Live media and CRM integration remain open.
 - License: private/unlicensed until a deliberate licensing decision
 
 Named company prospect lists and atomic research ingestion: [operating notes](docs/27-prospect-lists.md), [decision](docs/decisions/ADR-0013-sourced-prospect-lists.md). Open `?view=research&section=lists`; public directory membership is not a qualified buyer or permission to contact.
